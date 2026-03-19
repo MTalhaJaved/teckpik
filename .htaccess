@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteBase /
+
+# ✅ Allow real files to load normally
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# ✅ Allow real folders to load normally
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ✅ React routing for other URLs
+RewriteRule . /index.html [L]
